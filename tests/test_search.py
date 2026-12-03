@@ -15,6 +15,43 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(section["content"], "oauth")
         self.assertEqual(page["content"], "Guide intro")
 
+    def test_endpoint_keeps_route_and_referenced_schema_details(self):
+        export = """## OpenAPI
+````yaml /openapi.yml post /send/example
+openapi: 3.0.0
+info:
+  description: repeated boilerplate
+paths:
+  /send/example:
+    post:
+      operationId: sendExample
+      responses:
+        '200':
+          $ref: '#/components/responses/ExampleResponse'
+components:
+  responses:
+    ExampleResponse:
+      description: example response_field
+````
+footer
+"""
+        page = ("Send example", search.DOCS + "/api-reference/send/example", "Guide")
+        with patch.object(search, "request", return_value=export):
+            row, = search.endpoint(page)
+        self.assertEqual(row["title"], "Send example · POST /send/example")
+        self.assertIn("response_field", row["content"])
+        self.assertIn("sendExample", row["content"])
+        self.assertNotIn("boilerplate", row["content"])
+        self.assertNotIn("footer", row["content"])
+        for broken in (export.replace("  /send/example:", "  /other:"), export.replace("````yaml", "````text")):
+            with patch.object(search, "request", return_value=broken), self.assertRaises(ValueError):
+                search.endpoint(page)
+
+    def test_long_unbroken_example_is_not_truncated(self):
+        token = "a" * 6000 + "exampleTail"
+        rows = list(search.records("Docs", "Example", search.DOCS, token))
+        self.assertEqual("".join(r["content"].replace(" ", "") for r in rows), token)
+
     def test_examples_are_limited_to_example_sections(self):
         rows = list(search.examples("## Setup\nignore\n### Example: Send Media\nUpload a file\n## Other\nstop"))
         self.assertEqual(len(rows), 1)

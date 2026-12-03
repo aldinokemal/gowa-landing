@@ -30,8 +30,7 @@ def records(source, title, url, body, date=""):
     # Split long sections on words to stay below Algolia's record-size limit.
     words = body.split()
     chunks, chunk, size = [], [], 0
-    for word in words:
-        word = word[:1200]
+    for word in (part for w in words for part in (w[i:i+1200] for i in range(0, len(w), 1200))):
         size += len(word.encode()) + 1
         if size > 5600 and chunk:
             chunks.append(" ".join(chunk))
@@ -102,17 +101,41 @@ def guide(page):
     return result
 
 
+# Mintlify publishes the operation and its referenced components together on
+# each endpoint's Markdown page. Its fence also identifies the canonical route.
+def endpoint(page):
+    title, url, description = page
+    markdown = request(url + ".md")
+    block = re.search(
+        r"^(?P<fence>`{3,})ya?ml [^\n]+? (?P<method>get|post|put|patch|delete|head|options|trace) "
+        r"(?P<path>/\S*)[ \t]*\n(?P<spec>.*?)^(?P=fence)[ \t]*$",
+        markdown, re.M | re.S | re.I)
+    if not block:
+        raise ValueError(f"Missing OpenAPI operation at {url}")
+    spec = block["spec"]
+    start = re.search(r"^paths:\s*$", spec, re.M)
+    if not start or not re.search(r"^  " + re.escape(block["path"]) + r":\s*$", spec[start.end():], re.M):
+        raise ValueError(f"Missing published route at {url}")
+    route = f"{block['method'].upper()} {block['path']}"
+    # Keep request and response definitions, examples, operation IDs, parameter
+    # constraints and referenced schemas. Omit repeated project-wide metadata.
+    return list(records("Docs", f"{title} · {route}", url, description + " " + spec[start.start():]))
+
+
 def docs():
     root = request(DOCS + "/llms.txt")
     pages = list(catalog(root.split("## Guide\n", 1)[1].split("\n## ", 1)[0]))
-    api = list(catalog(request(DOCS + "/_llms/en/api-reference.txt")))
-    if not pages or not api:
+    api_index = request(DOCS + "/_llms/en/api-reference.txt")
+    operations = list(catalog(api_index.split("### WhatsApp API\n", 1)[1].split("\n### ", 1)[0]))
+    operation_urls = {url for _, url, _ in operations}
+    guides = [page for page in catalog(api_index) if page[1] not in operation_urls]
+    if not pages or not operations or not guides:
         raise ValueError("Empty English guide or API catalog")
     with ThreadPoolExecutor(max_workers=4) as pool:
-        for sections in pool.map(guide, pages):
+        for sections in pool.map(guide, pages + guides):
             yield from sections
-    for title, url, desc in api:
-        yield from records("Docs", title, url, desc)
+        for chunks in pool.map(endpoint, operations):
+            yield from chunks
 
 
 def examples(readme):

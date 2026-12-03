@@ -24,7 +24,7 @@ Only public site assets are copied to the publish directory. Netlify applies the
 
 ## Public project search
 
-The landing page searches English Mintlify guides by section, API reference titles and descriptions, examples from the public n8n README, and stable GitHub releases for the core project. One submission requests the top four results for each source. Long sections are split into records and deduplicated by URL at query time. No GOWA server, crawler, WhatsApp credentials, or private user data are involved.
+The landing page searches English Mintlify guides by section, API and SDK guides by section, and endpoint-specific OpenAPI definitions (HTTP routes, operation IDs, parameters, request and response schemas, constraints, status codes, media types, and published examples), examples from the public n8n README, and stable GitHub releases for the core project. One submission requests the top four results for each source. Long sections are split into records and deduplicated by URL at query time. No GOWA server, crawler, WhatsApp credentials, or private user data are involved.
 
 ### First-time setup
 

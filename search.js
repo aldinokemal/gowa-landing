@@ -41,7 +41,8 @@
         headers: { 'Content-Type': 'application/json', 'X-Algolia-Application-Id': app, 'X-Algolia-API-Key': key },
         body: JSON.stringify({ requests: Object.keys(resources).map(source => ({
           indexName: 'gowa_public', params: new URLSearchParams({ query, hitsPerPage: '4',
-            filters: 'source:' + source, attributesToRetrieve: 'source,title,url,content,date' }).toString(),
+            filters: 'source:' + source, attributesToSnippet: 'content:30',
+            highlightPreTag: '', highlightPostTag: '', attributesToRetrieve: 'source,title,url,content,date' }).toString(),
         })) }),
         signal: controller.signal,
       });
@@ -57,7 +58,7 @@
         link.href = hit.url;
         link.textContent = hit.title;
         const snippet = document.createElement('span');
-        snippet.textContent = hit.content.length > 180 ? hit.content.slice(0, 180) + '…' : hit.content;
+        snippet.textContent = hit._snippetResult?.content?.value || (hit.content.length > 180 ? hit.content.slice(0, 180) + '…' : hit.content);
         item.append(label, link, snippet);
         list.append(item);
       }
