@@ -81,7 +81,16 @@ class Guide(HTMLParser):
 
 
 def catalog(text):
-    for title, url, description in re.findall(r"^- \[(.+?)\]\((https://[^)]+\.md)\)(?:: (.*))?$", text, re.M):
+    for line in text.splitlines():
+        if not line.startswith("- ["):
+            continue
+        title, delimiter, target = line[3:].partition("](")
+        url, closing, suffix = target.partition(")")
+        if not (title and delimiter and closing and url.startswith("https://") and url.endswith(".md")):
+            continue
+        if suffix and not suffix.startswith(": "):
+            continue
+        description = suffix.removeprefix(": ")
         parsed = urlsplit(url)
         if parsed.hostname in ("gowaoss.mintlify.app", "gowaoss.mintlify.site"):
             yield title, DOCS + parsed.path[:-3], description
@@ -139,7 +148,7 @@ def docs():
 
 
 def examples(readme):
-    for match in re.finditer(r"^### Example: ([^\n]+)\n(.*?)(?=^#{1,3} |\Z)", readme, re.M | re.S):
+    for match in re.finditer(r"^### Example: ([^\n]+)\n(.*?)(?=(?:^#{1,3} )|(?:\Z))", readme, re.M | re.S):
         title, body = match.groups()
         anchor = re.sub(r"[^\w -]", "", "example: " + title.lower()).replace(" ", "-")
         yield from records("n8n", title, f"https://github.com/{N8N}#"+anchor, body)
