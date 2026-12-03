@@ -19,6 +19,12 @@
     status.textContent = '';
   }
   form.hidden = false;
+  form.querySelectorAll('[data-query]').forEach(button => {
+    button.addEventListener('click', () => {
+      input.value = button.dataset.query;
+      form.requestSubmit();
+    });
+  });
   input.addEventListener('input', reset);
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
