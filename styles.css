@@ -1731,3 +1731,18 @@ code {
     font-size: 0.76rem;
   }
 }
+
+.resource-search { scroll-margin-top: 5rem; }
+.resource-search form { max-width: 40rem; margin-block: 1.25rem; }
+.resource-search label, #search-results small, #search-results span { display: block; }
+.search-controls { display: flex; gap: .5rem; margin-top: .4rem; }
+.search-controls input {
+  min-width: 0; flex: 1; padding: .75rem 1rem; border: 1px solid var(--border-hover);
+  border-radius: var(--radius-sm); color: var(--foreground); background: var(--surface-solid); font: inherit;
+}
+#search-results { padding: 0; list-style: none; max-width: 50rem; }
+#search-results li { padding-block: .7rem; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+#search-results small, #search-results span, .search-sources { color: var(--muted-foreground); }
+.resource-search a { color: var(--accent-strong); text-decoration: underline; }
+
+.search-credit { display: inline-flex; margin-top: .6rem; padding: .3rem; background: white; border-radius: .2rem; }

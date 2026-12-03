@@ -1,0 +1,25 @@
+name: Refresh public search
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-search-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests
+      - run: python3 scripts/index_search.py --publish
+        env:
+          ALGOLIA_APP_ID: UMHJRJ2P4T
+          ALGOLIA_INDEXING_KEY: ${{ secrets.ALGOLIA_INDEXING_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}

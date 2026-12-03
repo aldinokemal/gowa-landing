@@ -1,2 +1,5 @@
 # Local Netlify CLI state
 .netlify
+
+dist/
+__pycache__/
