@@ -19,6 +19,7 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script src="search.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body id="top">
@@ -41,9 +42,10 @@
 
         <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
         <nav id="primary-nav" class="nav" aria-label="Primary">
+          <a href="#search">Search</a>
           <a href="#features">Features</a>
           <a href="#quick-start">Quick start</a>
-          <a href="https://gowa-docs.mintlify.site/">Docs</a>
+          <a href="https://gowaoss.mintlify.site/">Docs</a>
           <a
             class="nav-github"
             href="https://github.com/aldinokemal/go-whatsapp-web-multidevice"
@@ -73,6 +75,39 @@
     </header>
 
     <main id="content">
+      <section class="resource-search" id="search" aria-labelledby="search-title" data-search-key="">
+        <div class="search-home">
+          <p class="search-kicker">Developer resources</p>
+          <h1 id="search-title"><span>GOWA</span> Search</h1>
+          <p class="search-intro">Explore the WhatsApp API docs, n8n examples, and release notes.</p>
+          <form id="resource-form" role="search" hidden>
+            <div class="search-controls">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5" stroke-linecap="round"/></svg>
+              <input type="search" aria-label="Search GOWA resources" id="resource-query" placeholder="Search GOWA resources" maxlength="200" required />
+              <button class="button button-primary" type="submit">Search</button>
+            </div>
+            <div class="search-meta">
+              <div class="search-examples" aria-label="Example searches">
+                <span>Try</span>
+                <button type="button" data-query="webhook">webhook</button>
+                <button type="button" data-query="schedule">schedule</button>
+                <button type="button" data-query="send media">send media</button>
+              </div>
+              <a class="search-credit" href="https://www.algolia.com/"><img src="gallery/search-by-algolia.svg" width="108" height="12" alt="Search by Algolia" /></a>
+            </div>
+          </form>
+          <div class="search-sources">Browse directly
+            <a href="https://gowaoss.mintlify.site/">Docs</a>
+            <a href="https://github.com/aldinokemal/n8n-node-gowa#usage">n8n examples</a>
+            <a href="https://github.com/aldinokemal/go-whatsapp-web-multidevice/releases">Releases</a>
+          </div>
+        </div>
+        <div class="search-output">
+          <p id="search-status" role="status"></p>
+          <ul id="search-results"></ul>
+        </div>
+      </section>
+
       <section class="hero wrap">
         <div class="hero-copy">
           <div class="eyebrow animate-in">
@@ -83,16 +118,16 @@
             <span class="sep" aria-hidden="true">/</span>
             <span>Go</span>
           </div>
-          <h1 class="animate-in delay-1">
+          <h2 class="product-title animate-in delay-1">
             A self-hosted WhatsApp <span class="accent-text">REST API</span>
-          </h1>
+          </h2>
           <p class="lede animate-in delay-2">
             GOWA (Go WhatsApp) is built for efficient memory use. One Go
             server sends and receives WhatsApp messages over HTTP, and can
             keep more than one account connected at the same time.
           </p>
           <div class="actions animate-in delay-3">
-            <a class="button button-primary" href="https://gowa-docs.mintlify.site/">
+            <a class="button button-primary" href="https://gowaoss.mintlify.site/">
               <span>Documentation</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14m-6-6 6 6-6 6" />
@@ -234,7 +269,7 @@
           <h2 id="features-title">Features</h2>
           <p class="section-desc">
             The list below follows the project readme. The
-            <a href="https://gowa-docs.mintlify.site/">documentation</a>
+            <a href="https://gowaoss.mintlify.site/">documentation</a>
             and the
             <a href="https://github.com/aldinokemal/go-whatsapp-web-multidevice/blob/main/readme.md">readme</a>
             describe the full HTTP API.
@@ -480,7 +515,7 @@
           <h2>Project</h2>
           <ul class="link-list">
             <li><a href="https://github.com/aldinokemal/go-whatsapp-web-multidevice">GitHub repository</a></li>
-            <li><a href="https://gowa-docs.mintlify.site/">Documentation</a></li>
+            <li><a href="https://gowaoss.mintlify.site/">Documentation</a></li>
             <li><a href="https://hub.docker.com/r/aldinokemal2104/go-whatsapp-web-multidevice">Docker Hub image</a></li>
             <li><a href="https://github.com/aldinokemal/go-whatsapp-web-multidevice/blob/main/LICENCE.txt">MIT License</a></li>
             <li><a href="https://github.com/aldinokemal/go-whatsapp-web-multidevice/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a></li>

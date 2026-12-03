@@ -1,6 +1,6 @@
-# Static site. Publish this repository root and do not run a build.
 [build]
-publish = "."
+publish = "dist"
+command = "node scripts/build.mjs"
 
 [build.processing]
 skip_processing = true
@@ -17,7 +17,7 @@ Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=
 Cross-Origin-Opener-Policy = "same-origin"
 Cross-Origin-Resource-Policy = "same-origin"
 Strict-Transport-Security = "max-age=31536000; includeSubDomains"
-Content-Security-Policy = "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' https://www.netlify.com; font-src 'self' https://fonts.gstatic.com; connect-src 'none'; object-src 'none'; manifest-src 'none'"
+Content-Security-Policy = "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' https://www.netlify.com; font-src 'self' https://fonts.gstatic.com; connect-src https://umhjrj2p4t-dsn.algolia.net; object-src 'none'; manifest-src 'none'"
 
 [[headers]]
 for = "/"
